@@ -1,0 +1,78 @@
+<!-- views/votar.ejs -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Votar en <%= eleccion.nombre %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+<header class="header2">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="/dashboard">Panel de Control - Sistema de Votación FIS - USTA</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item">
+           
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="/cambiar-contrasena">Cambiar Contraseña</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-warning text-white ms-2" href="/logout">Cerrar Sesión</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="container mt-5">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="mb-4">Votar en: <%= eleccion.nombre %></h2>
+
+      <% if (alert) { %>
+        <div class="alert <%= alertClass %> alert-dismissible fade show" role="alert">
+          <%= alert %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% } %>
+
+      <% if (yaVoto) { %>
+        <div class="alert alert-info">Ya has votado en esta elección.</div>
+      <% } else { %>
+        <form action="/votar" method="POST">
+          <input type="hidden" name="eleccionId" value="<%= eleccion.id %>">
+          <% candidatos.forEach(c => { %>
+            <div class="card mb-3">
+              <div class="card-body d-flex align-items-center">
+                <img src="/uploads/<%= c.User.UserProfile?.profile_picture || 'default.jpg' %>" class="rounded-circle me-3" width="60" height="60" style="object-fit: cover;">
+                <div class="flex-grow-1">
+                  <h5><%= c.User.UserProfile?.nombres || '' %> <%= c.User.UserProfile?.apellidos || '' %></h5>
+                  <p class="text-muted">@<%= c.User.username %></p>
+                  <p><strong>Propuesta:</strong> <%= c.propuesta %></p>
+                </div>
+                <div>
+                  <input type="radio" name="candidaturaId" value="<%= c.id %>" required>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+          <button type="submit" class="btn btn-primary w-100">Votar</button>
+        </form>
+      <% } %>
+
+      <a href="/dashboard" class="btn btn-outline-secondary mt-3">← Volver</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<footer class="footer-custom mt-5 text-center">
+  &copy; 2025 USTA - Sistema de Votación FIS. Todos los derechos reservados. Luis Taborda, Samuel Avila, Sebastián Vargas
+</footer>
+</body>
+</html>

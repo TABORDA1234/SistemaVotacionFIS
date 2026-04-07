@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi Cuenta</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<header class="header2">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="/dashboard">Panel de Control - Sistema de Votación FIS - USTA</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item">
+            <span class="nav-link text-warning">Bienvenido, <strong><%= user.username %></strong></span>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="/cambiar-contrasena">Cambiar Contraseña</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-warning text-white ms-2" href="/logout">Cerrar Sesión</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+<div class="container mt-5">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="mb-4">Editar Mi Cuenta</h2>
+
+      <% if (alert) { %>|||||||°rt-dismissible fade show" role="alert">
+          <%= alert %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      <% } %>
+
+      <form id="accountForm" action="/mi-cuenta" method="POST">
+        <div class="mb-3">
+          <label class="form-label">Identificación</label>
+          <input type="text" class="form-control" name="identificacion" value="<%= user.identificacion %>" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Usuario</label>
+          <input type="text" class="form-control" name="username" value="<%= user.username %>" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Rol</label>
+          <input type="text" class="form-control" value="<%= user.role %>" disabled>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        <a href="/dashboard" class="btn btn-secondary ms-2">Cancelar</a>
+        <a href="/dashboard" class="btn btn-outline-secondary">← Volver al Dashboard</a>
+      </form>
+    </div>
+  </div>
+</div>
+<footer class="footer-custom mt-auto">
+    &copy; 2025 USTA - Sistema de Votación FIS. Todos los derechos reservados. Luis Taborda, Samuel Avila, Sebastián Vargas
+  </footer>
+
+<script>
+  const accountForm = document.getElementById('accountForm');
+  const usernameInput = accountForm.querySelector('input[name="username"]');
+
+  usernameInput.addEventListener('input', function () {
+    this.value = this.value.toLowerCase();
+  });
+
+  accountForm.addEventListener('submit', function (event) {
+    const username = usernameInput.value;
+
+    if (/\s/.test(username)) {
+      event.preventDefault();
+      alert('⚠️ El nombre de usuario no debe contener espacios.');
+      return;
+    }
+
+    if (!this.checkValidity()) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    this.classList.add('was-validated');
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

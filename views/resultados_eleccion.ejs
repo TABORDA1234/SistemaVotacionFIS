@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Resultados de <%= eleccion.nombre %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <style>
+    body {
+      background-color: #6bcffd;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    h2 {
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .table {
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .chart-container {
+  width: 100%;
+  height: 400px;
+  padding: 1rem;
+  background: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  animation: fadeIn 1.2s ease-in-out;
+}
+.chart-container:hover {
+  transform: scale(1.02);
+  transition: transform 0.3s ease-in-out;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+
+
+    canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .btn-outline-secondary {
+      display: block;
+      margin: 2rem auto 0;
+      max-width: 250px;
+    }
+
+    .badge-medal {
+      font-size: 1.2rem;
+    }
+
+    #googlePieChart {
+      width: 100%;
+      height: 100%;
+    }
+
+      .footer-custom {
+      background: #23272b; 
+      color: #fff;
+      text-align: center;
+      padding: 1rem 0;
+      margin-top: 3rem;
+      letter-spacing: 1px;
+       
+    
+}
+
+.header2 {
+  background: #23272b; /* o usa bg-dark si prefieres */
+  color: #fff;
+  padding: 1.2rem 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.header2 .navbar-brand,
+.header2 .nav-link {
+  color: #fff !important;
+}
+.header2 .nav-link.text-warning {
+  color: #ffc107 !important;
+}
+  </style>
+</head>
+<header class="header2">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="/dashboard">Panel de Control - Sistema de Votación FIS - USTA</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item">
+            <span class="nav-link text-warning"></span>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="/cambiar-contrasena">Cambiar Contraseña</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-warning text-white ms-2" href="/logout">Cerrar Sesión</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+<body>
+  <div class="container mt-5">
+    <h2 class="mb-4" style="color: #fff;">Resultados de: <%= eleccion.nombre %></h2>
+
+<% if (eleccion.estado === 'programada') { %>
+  <div class="alert alert-secondary text-center fw-semibold" role="alert">
+    🕒 Esta elección está programada - aún no ha comenzado o está en pausa.
+  </div>
+<% } else if (eleccion.estado === 'activa') { %>
+  <div class="alert alert-warning text-center fw-semibold" role="alert">
+    ℹ️ Esta elección aún no ha finalizado. Los resultados pueden cambiar.
+  </div>
+<% } else if (eleccion.estado === 'finalizada') { %>
+  <div class="alert alert-success text-center fw-semibold" role="alert">
+    ✅ Esta elección ha finalizado. Los resultados son definitivos.
+  </div>
+<% } %>
+
+
+    <% if (resultados.length === 0) { %>
+      <div class="alert alert-info text-center">No hay candidatos registrados para esta elección.</div>
+    <% } else { 
+      const maxVotos = Math.max(...resultados.map(c => c.Votos.length));
+    %>
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle text-center">
+          <thead class="table-light">
+            <tr>
+              <th>Candidato</th>
+              <th>Propuesta</th>
+              <th>Votos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% resultados.forEach(c => { %>
+              <tr class="<%= c.Votos.length === maxVotos && maxVotos > 0 ? 'table-success' : '' %>">
+                <td><%= c.User.UserProfile?.nombres %> <%= c.User.UserProfile?.apellidos %> (@<%= c.User.username %>)</td>
+                <td><%= c.propuesta %></td>
+                <td>
+                  <strong><%= c.Votos.length %></strong>
+                  <% if (c.Votos.length === maxVotos && maxVotos > 0) { %>
+                    <span class="badge-medal">🥇</span>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+<div class="row mt-5">
+  <div class="col-md-6 mb-4">
+    <div class="chart-container">
+      <h5 class="text-center mb-3">Gráfico de Barras (Chart.js)</h5>
+      <canvas id="votosChart"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6 mb-4">
+    <div class="chart-container">
+      <h5 class="text-center mb-3">Gráfico Circular (Google Charts)</h5>
+      <div id="googlePieChart" style="width: 100%; height: 100%;"></div>
+    </div>
+  </div>
+</div>
+
+
+      
+
+      <p class="text-muted text-center" style="color: #fff !important;">* El candidato resaltado en verde es quien obtuvo más votos.</p>
+        <% } %>
+
+    <a href="/resultados" class="btn btn-outline-secondary">← Volver a resultados</a>
+    <a href="/resultados/<%= eleccion.id %>/pdf" class="btn btn-outline-danger ms-2">📄 Descargar PDF</a>
+    <a href="/resultados/<%= eleccion.id %>/csv" class="btn btn-outline-success">📥 Exportar CSV</a>
+
+
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Charts -->
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+  <% if (resultados.length > 0) { %>
+  <script id="datosVotos" type="application/json">
+    {
+      "labels": <%- JSON.stringify(resultados.map(c => 
+        `${c.User.UserProfile?.nombres || ''} ${c.User.UserProfile?.apellidos || ''} (@${c.User.username})`
+      )) %>,
+      "data": <%- JSON.stringify(resultados.map(c => c.Votos.length)) %>
+    }
+  </script>
+
+  <script>
+    const ctx = document.getElementById('votosChart').getContext('2d');
+    const { labels, data } = JSON.parse(document.getElementById('datosVotos').textContent);
+
+    // Chart.js Bar Chart
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Cantidad de Votos',
+          data: data,
+          backgroundColor: 'rgba(0, 123, 255, 0.5)',
+          borderColor: 'rgba(0, 123, 255, 1)',
+          borderWidth: 1,
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return `Votos: ${context.raw}`;
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            precision: 0
+          }
+        }
+      }
+    });
+
+    // Google Charts Pie Chart (donut)
+    google.charts.load('current', {
+      packages: ['corechart'],
+      callback: drawGooglePieChart
+    });
+
+    function drawGooglePieChart() {
+      const dataTable = new google.visualization.DataTable();
+      dataTable.addColumn('string', 'Candidato');
+      dataTable.addColumn('number', 'Votos');
+
+      labels.forEach((label, i) => {
+        dataTable.addRow([label, data[i]]);
+      });
+
+      const options = {
+        pieHole: 0.5,
+        pieSliceText: 'percentage',
+        tooltip: { text: 'value' },
+        legend: { position: 'bottom', textStyle: { fontSize: 12 } },
+        colors: ['#007bff', '#dc3545', '#ffc107', '#28a745', '#6f42c1', '#17a2b8', '#fd7e14'],
+        chartArea: { width: '90%', height: '80%' },
+        animation: {
+          startup: true,
+          duration: 1000,
+          easing: 'out'
+        }
+      };
+
+      const chart = new google.visualization.PieChart(document.getElementById('googlePieChart'));
+      chart.draw(dataTable, options);
+    }
+  </script>
+  <% } %>
+<footer class="footer-custom mt-auto">
+    &copy; 2025 USTA - Sistema de Votación FIS. Todos los derechos reservados. Luis Taborda, Samuel Avila, Sebastián Vargas
+  </footer>
+</body>
+</html>

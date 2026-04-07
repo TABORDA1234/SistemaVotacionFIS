@@ -1,0 +1,4 @@
+identificacion,username,password,email,role
+1234500,samuel,password123,samuel@example.com,votante
+54321,vanesa,pass456,vanesa@example.com,candidato
+54321000,diego,pass456,diego@example.com,candidato

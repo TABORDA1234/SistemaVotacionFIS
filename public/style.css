@@ -1,0 +1,104 @@
+.fade-out { /* Clase para aplicar un efecto de desvanecimiento */
+    opacity: 0; /* Establece la opacidad a 0 para hacer el elemento invisible */
+    transition: opacity 0.5s ease-out; /* Aplica una transición suave de 0.5 segundos para la opacidad */
+}
+
+body {
+  background: #007bff;
+  background: linear-gradient(to right, #9bc6ff, #58b8f8);
+}
+
+.bg-image {
+  background-image: url('/img/login.jpg'); /* Ruta de la imagen de fondo */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+   .header-custom {
+     background: #23272b; /* o usa bg-dark si prefieres */
+      color: #fff;
+      padding: 1.5rem 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .footer-custom {
+      background: #23272b; 
+      color: #fff;
+      text-align: center;
+      padding: 1rem 0;
+      margin-top: 3rem;
+      letter-spacing: 1px;
+    
+}
+    
+    .card {
+      border-radius: 1.5rem;
+    }
+    .form-control:focus {
+      border-color: #33AEFF;
+      box-shadow: 0 0 0 0.2rem rgba(51,174,255,.15);
+    }
+    .btn-primary {
+      background: linear-gradient(to right, #0062E6, #33AEFF);
+      border: none;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(to right, #0053ba, #289be0);
+    }
+
+    .header2 {
+  background: #23272b; /* o usa bg-dark si prefieres */
+  color: #fff;
+  padding: 1.2rem 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.header2 .navbar-brand,
+.header2 .nav-link {
+  color: #fff !important;
+}
+.header2 .nav-link.text-warning {
+  color: #ffc107 !important;
+}
+/* Un azul claro personalizado */
+.bg-light-blue {
+  background-color: #4fc3f7 !important; /* Puedes ajustar el tono aquí */
+  color: #fff !important;
+}
+/* Tarjetas de rol estilo Santoto */
+.rol-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 150px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  padding: 16px 8px 8px 8px;
+  position: relative;
+  text-align: center;
+}
+
+.rol-card:hover {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  text-decoration: none;
+}
+
+.rol-img {
+  width: 100px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  background: #e3f2fd;
+}
+
+.rol-label {
+  font-weight: bold;
+  color: #1976d2;
+  font-size: 1.1rem;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  text-shadow: 0 1px 2px #fff;
+}

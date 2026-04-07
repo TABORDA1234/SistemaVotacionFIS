@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar Sesión</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+  <!-- Header -->
+  <header class="header-custom mb-5">
+    <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between">
+      <h1 class="h3 mb-0 fw-bold">Sistema de Votación FIS - USTA</h1>
+      <nav>
+        <a href="/" class="text-white me-3 text-decoration-none">Inicio</a>
+        <a href="/login" class="text-white me-3 text-decoration-none">Iniciar Sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container px-4 my-5 flex-grow-1" >
+    <div class="row justify-content-center">
+      <div class="col-xl-10">
+        <div class="card border-0 rounded-3 shadow-lg overflow-hidden">
+          <div class="row g-0">
+            <div class="col-sm-6 d-none d-sm-block bg-image"></div>
+            <div class="col-sm-6 p-4">
+              <div class="text-center mb-4">
+                <h2 class="card-title fw-light">Iniciar Sesión</h2>
+              </div>
+              <% if (alert) { %>
+                <div id="alerta" class="alert alert-danger alert-dismissible fade show" role="alert">
+                  <%= alert %>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                </div>
+              <% } %>
+              <form id="loginForm" action="/login" method="POST" novalidate>
+                <div class="form-floating mb-3">
+                  <input type="text" class="form-control" id="username" name="username" placeholder="Usuario" required>
+                  <label for="username">Usuario</label>
+                </div>
+                <div class="form-floating mb-4">
+                  <input type="password" class="form-control" id="password" name="password" placeholder="Contraseña" required>
+                  <label for="password">Contraseña</label>
+                </div>
+                <div class="d-grid">
+                  <button type="submit" class="btn btn-primary btn-lg">Entrar</button>
+                </div>
+              </form>
+             
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer-custom mt-auto">
+    &copy; 2025 USTA - Sistema de Votación FIS. Todos los derechos reservados. Luis Taborda, Samuel Avila, Sebastián Vargas
+  </footer>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function (event) {
+      if (!this.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      this.classList.add('was-validated');
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    setTimeout(() => {
+      const alerta = document.getElementById('alerta');
+      if (alerta) {
+        alerta.classList.add('fade-out');
+        setTimeout(() => {
+          const alertaBootstrap = bootstrap.Alert.getOrCreateInstance(alerta);
+          alertaBootstrap.close();
+        }, 500);
+      }
+    }, 1000);
+  </script>
+  <script>
+window.addEventListener('mouseover', initLandbot, { once: true });
+window.addEventListener('touchstart', initLandbot, { once: true });
+var myLandbot;
+function initLandbot() {
+  if (!myLandbot) {
+    var s = document.createElement('script');
+    s.type = "module"
+    s.async = true;
+    s.addEventListener('load', function() {
+      myLandbot = new Landbot.Popup({
+        configUrl: 'https://storage.googleapis.com/landbot.online/v3/H-2968973-TAJEYVR8I25D0JX9/index.json',
+      });
+    });
+    s.src = 'https://cdn.landbot.io/landbot-3/landbot-3.0.0.mjs';
+    var x = document.getElementsByTagName('script')[0];
+    x.parentNode.insertBefore(s, x);
+  }
+}
+</script>
+</body>
+</html>
